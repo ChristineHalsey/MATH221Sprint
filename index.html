@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MATH221 Connections Lab: self-paced statistics practice for reading graphs, choosing methods, decoding symbols, and spotting bias.">
+<meta name="referrer" content="no-referrer">
+<title>Connections Lab · MATH221</title>
+<style>
+:root{--navy:#172f4b;--ink:#1c324a;--muted:#516578;--teal:#246d68;--gold:#ffda79;--paper:#f5f7f7;--line:#d6e0e3;--white:#fff;--soft:#e9f1f1;--success:#206447;--error:#8b482a;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default}
+a{color:var(--teal);text-underline-offset:3px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a95b08;outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}h1{font-size:clamp(40px,5.3vw,72px);letter-spacing:-.045em}h2{font-size:clamp(28px,3vw,37px);letter-spacing:-.025em}h3{font-size:18px}
+button{border:0}svg{display:block;max-width:100%}.icon{width:22px;height:22px;flex:none;display:inline-block;vertical-align:middle}
+.skip{position:fixed;left:16px;top:-90px;padding:12px 18px;background:var(--gold);color:var(--navy);z-index:100}.skip:focus{top:12px}
+.site-header{background:var(--navy);color:white}.header-inner{max-width:1240px;margin:auto;min-height:90px;padding:18px 32px;display:flex;justify-content:space-between;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:13px;background:none;color:inherit;padding:0;text-align:left}
+.brand-mark{display:grid;place-items:center;background:var(--gold);color:var(--navy);font:700 20px Georgia,serif;width:48px;height:48px;border-radius:14px;flex:none}
+.brand strong{display:block;font-size:16px;letter-spacing:.06em}.brand small{display:block;color:#c6d5e2;font-size:12px;line-height:1.5}
+.header-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nav-button{color:#dce5ed;background:none;border-radius:9px;padding:10px 13px;font-size:14px;font-weight:600;min-height:44px}.nav-button:hover,.nav-button[aria-current="page"]{background:#2b425d;color:#fff}
+main{max-width:1240px;margin:auto;padding:36px 32px 28px;min-height:65vh}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px}.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:38px;padding:48px;background:var(--navy);border-radius:26px;color:white;position:relative;overflow:hidden}
+.hero .eyebrow{color:var(--gold);margin-bottom:20px}.hero h1{max-width:650px}.hero-copy{font-size:17px;line-height:1.7;color:#d1dce7;max-width:560px;margin:22px 0 28px}.hero-copy strong{color:#fff;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:11px;min-height:48px;padding:12px 20px;line-height:1.4;font-size:14px;font-weight:650;text-decoration:none;color:var(--navy);background:#fff}
+.button:hover{filter:brightness(.96)}.button-primary{background:var(--gold)}.button-teal{background:var(--teal);color:white}.button-secondary{background:#fff;border-color:#c4d2d9}.button-ghost{background:transparent;border-color:#718397;color:white}.button-small{min-height:44px;padding:9px 14px;font-size:13px}.button:disabled{opacity:.55;filter:none}
+.hero-note{font-size:12px;color:#c6d5e2;margin-top:19px;display:flex;gap:7px;align-items:flex-start}.hero-note .icon{width:16px;height:16px;margin-top:2px}
+.progress-panel{align-self:center;background:#233c56;border:1px solid #536a80;border-radius:19px;padding:24px;text-align:center}.progress-panel .mini-label{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.16em;color:#cedce7}
+.ring{position:relative;width:176px;height:176px;margin:17px auto}.ring svg{width:176px;height:176px;transform:rotate(-90deg)}.ring-track{fill:none;stroke:#4f6479;stroke-width:7}.ring-value{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round}.ring-value.empty{stroke-linecap:butt}.ring-copy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}.ring-count{font:500 49px/1 Georgia,serif;letter-spacing:-.05em}.ring-count span{font-size:25px;color:#b8cbdc;letter-spacing:-.02em}.ring-copy small{font-size:12px;color:#d6e1eb;margin-top:8px}
+.panel-caption{font-weight:650;font-size:15px}.panel-detail{font-size:12px;color:#c9d8e5;margin-top:5px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:37px 0 21px}.section-heading p{font-size:14px;color:var(--muted);margin-top:7px}.section-heading>span{font-size:12px;color:var(--muted);white-space:nowrap}
+.topics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.topic-card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:23px 21px;display:flex;flex-direction:column;color:var(--ink);min-height:296px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.topic-card:hover{transform:translateY(-3px);border-color:#82a9aa;box-shadow:0 10px 24px #142d500b}.topic-card .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.topic-icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;color:var(--teal);background:#e9f3ef}.topic-icon .icon{width:25px;height:25px}.topic-card:nth-child(2) .topic-icon{color:#294e7c;background:#ecf0f7}.topic-card:nth-child(3) .topic-icon{color:#846017;background:#fff4dc}.topic-card:nth-child(4) .topic-icon{color:#645583;background:#f1edf7}
+.card-num{font-size:12px;color:#697d8c;letter-spacing:.06em}.topic-card h3{font:500 25px/1.1 Georgia,serif;letter-spacing:-.025em;min-height:55px}.topic-desc{font-size:13px;line-height:1.65;color:var(--muted);margin:12px 0 18px;flex:1}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:650;gap:8px;padding-top:14px;border-top:1px solid #e4ebee}.topic-card progress{height:4px;margin-top:12px}
+progress{display:block;border:0;background:#e4ebee;accent-color:var(--teal);border-radius:8px;overflow:hidden;width:100%;height:6px}progress::-webkit-progress-bar{background:#e4ebee}progress::-webkit-progress-value{background:var(--teal)}progress::-moz-progress-bar{background:var(--teal)}
+.utility-strip{margin-top:22px;border:1px solid var(--line);border-radius:15px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 23px;background:#edf3f3}.utility-strip p{font-size:13px;color:var(--muted)}.utility-strip strong{display:block;color:var(--ink);font-size:14px}.utility-actions{display:flex;gap:14px;flex-wrap:wrap}.text-button{background:none;color:var(--teal);padding:6px 0;min-height:44px;font-size:13px;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.site-footer{max-width:1240px;margin:auto;padding:12px 32px 28px;font-size:12px;color:var(--muted)}.footer-inner{border-top:1px solid var(--line);padding-top:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px}.footer-inner span:last-child{text-align:right}
+.page-intro{margin-bottom:30px;max-width:820px}.page-intro .eyebrow{margin-bottom:13px}.page-intro h1{font-size:clamp(36px,5vw,56px)}.page-intro p{margin-top:15px;color:var(--muted);font-size:16px}
+.question-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.question-top .text-button{display:flex;align-items:center;gap:8px;text-decoration:none}.question-top p{font-size:13px;color:var(--muted)}.practice-layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:22px;align-items:start}
+.question-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:36px}.question-card .eyebrow{margin:21px 0 16px}.question-card h1{font-family:Georgia,serif;font-size:clamp(27px,3.2vw,37px);line-height:1.2;letter-spacing:-.025em}.question-card .question-instruction{margin:18px 0;color:var(--muted);font-size:13px}
+figure{margin:24px 0;padding:21px;background:#f0f5f7;border:1px solid #dce5eb;border-radius:14px}figure svg{height:auto;margin:auto}figcaption{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}figure table{width:100%;max-width:390px;margin:0 auto 12px}figure table caption{font-weight:650;text-align:left;padding-bottom:8px}figure table th,figure table td{padding:5px 13px;border-bottom:1px solid #cad6dd;text-align:left}figure{font-size:14px}
+.choices{display:grid;gap:11px}.choice{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:60px;padding:13px 17px;border:1px solid #c6d3db;background:white;color:var(--ink);border-radius:12px;font-size:15px;line-height:1.5}.choice:hover:enabled{background:#eff7f5;border-color:#77a6a1}.choice-letter{display:grid;place-items:center;flex:none;width:31px;height:31px;background:#eef2f5;border:1px solid #d8e1e7;border-radius:8px;font-size:12px;font-weight:750}.choice-text{flex:1}.choice-state{font-size:11px;font-weight:700;max-width:104px;text-align:right}.choice.is-correct{border:2px solid #3a8362;background:#edf8f1;padding:12px 16px}.choice.is-wrong{border:2px solid #af7755;background:#fff2e9;padding:12px 16px}.choice.is-correct .choice-letter{background:#d6ecdf;border-color:#a3cbb4}.choice.is-wrong .choice-letter{background:#f5ddcc;border-color:#d9af93}
+.feedback{margin-top:24px;padding:20px;border-left:4px solid var(--teal);background:#edf5f4;border-radius:0 12px 12px 0}.feedback h2{font:700 16px/1.4 system-ui,sans-serif;letter-spacing:0;margin-bottom:7px}.feedback p{font-size:14px;line-height:1.7}.feedback .answer-callout{font-weight:600;margin-bottom:7px}.feedback.needs-review{border-color:#a76a43;background:#fff5ec}
+.question-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}.question-actions .button{min-width:110px}
+.set-card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}.set-card h2{font:650 17px/1.3 system-ui,sans-serif;letter-spacing:0}.set-card>p{font-size:13px;color:var(--muted);margin:7px 0 18px}
+.question-map{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.map-button{border:1px solid #d1dde3;background:#f3f6f7;min-height:35px;border-radius:7px;color:var(--ink);font-size:12px}.map-button.correct{background:#e1f0e6;color:#20583d;border-color:#87b59a}.map-button.incorrect{background:#fff0e4;color:#814727;border-color:#cea07e}.map-button[aria-current="step"]{outline:2px solid var(--navy);outline-offset:1px;font-weight:750}
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:18px;font-size:11px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;background:#e1f0e6;border:1px solid #87b59a}.legend .review-dot{background:#fff0e4;border-color:#cea07e}.set-note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:19px}.set-note strong{color:var(--ink)}
+.results-hero{display:flex;justify-content:space-between;gap:32px;align-items:center;background:var(--navy);color:white;border-radius:24px;padding:38px}.results-hero .eyebrow{color:var(--gold);margin-bottom:14px}.results-hero h1{font-size:clamp(36px,4.5vw,56px)}.results-hero p{color:#d1dce7;margin-top:14px;max-width:650px;font-size:15px}.result-score{min-width:160px;text-align:center;border-left:1px solid #52677d;padding-left:30px}.result-score strong{font:500 68px/1 Georgia,serif;color:var(--gold)}.result-score span{display:block;font-size:13px;color:#d1dce7;margin-top:8px}.results-actions{margin:23px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:24px 0}.stat{border:1px solid var(--line);border-radius:14px;background:white;padding:19px}.stat strong{font:500 32px Georgia,serif;display:block}.stat span{font-size:12px;color:var(--muted)}
+.review-list{display:grid;gap:15px;margin-top:19px}.review-item{background:white;border:1px solid var(--line);border-radius:16px;padding:24px}.review-item h3{font:500 22px/1.3 Georgia,serif}.review-item p{font-size:14px;line-height:1.7;margin-top:12px}.review-item .eyebrow{margin-bottom:12px}.review-item .review-answer{color:var(--success);font-weight:650}.review-item .given-answer{color:var(--error)}.empty-state{background:white;border:1px solid var(--line);border-radius:16px;padding:30px;margin-top:20px}.empty-state p{font-size:15px;color:var(--muted);margin-top:9px}
+.notice{padding:17px 20px;background:#eaf2f2;border:1px solid #cddede;border-radius:12px;font-size:13px;color:var(--muted);margin:20px 0}.notice strong{color:var(--ink)}
+.reference-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.reference-tabs a{font-size:13px;padding:9px 14px;background:white;border:1px solid var(--line);border-radius:9px;text-decoration:none;min-height:42px}.reference-section{margin:35px 0;scroll-margin-top:24px}.reference-section>p{color:var(--muted);font-size:14px;margin-top:10px}
+.symbols-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:16px;margin-top:18px}.symbols-table{border-collapse:collapse;width:100%;font-size:14px}.symbols-table th,.symbols-table td{text-align:left;padding:15px 20px;vertical-align:top;border-bottom:1px solid #e1e8ec}.symbols-table th{background:#edf3f4;font-size:12px}.symbols-table tbody tr:last-child td{border-bottom:0}.symbols-table .symbol{font:600 25px Georgia,serif;white-space:nowrap}.symbols-table td:last-child{color:var(--muted)}.symbols-table td:nth-child(2){min-width:160px}
+.reference-details{display:grid;gap:10px;margin-top:18px}.reference-details details, .faq details{background:white;border:1px solid var(--line);border-radius:12px;padding:0 21px}.reference-details summary,.faq summary{padding:17px 0;cursor:pointer;font-weight:600;font-size:14px;min-height:54px}.reference-details details p,.faq details p{font-size:14px;line-height:1.8;margin:0 0 19px;color:var(--muted)}.faq{display:grid;gap:12px;max-width:850px;margin-top:24px}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}.how-card{background:white;border:1px solid var(--line);border-radius:16px;padding:25px}.how-card .step{font-size:12px;color:var(--teal);font-weight:750;letter-spacing:.1em;display:block;margin-bottom:14px}.how-card p{font-size:14px;color:var(--muted);margin-top:12px}
+dialog{color:var(--ink);border:1px solid var(--line);border-radius:20px;max-width:440px;width:calc(100% - 36px);padding:29px;box-shadow:0 24px 80px #0003}dialog::backdrop{background:#102840aa}dialog h2{font-size:30px}dialog p{font-size:14px;color:var(--muted);margin:16px 0 22px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1250px){.hero h1{font-size:78px}}
+@media(max-width:1000px){.topics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-card{min-height:260px}.topic-card h3{min-height:0}.hero{padding:35px;gap:28px}.practice-layout{grid-template-columns:minmax(0,1fr) 225px}.question-card{padding:27px}.set-card{padding:19px}.question-map{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.header-inner{padding:17px 22px;gap:14px;flex-wrap:wrap}.header-nav{width:100%;justify-content:flex-start}.nav-button{padding:8px 12px}.hero{grid-template-columns:1fr;padding:30px;gap:29px}.hero h1{font-size:55px}.progress-panel{display:grid;grid-template-columns:110px 1fr;text-align:left;gap:0 18px;padding:19px;align-items:center}.progress-panel .mini-label{grid-column:2;grid-row:1;align-self:end}.ring{width:110px;height:110px;margin:0;grid-column:1;grid-row:1/4}.ring svg{width:110px;height:110px}.ring-count{font-size:35px}.ring-count span{font-size:19px}.ring-copy small{font-size:9px;margin-top:5px}.panel-caption{grid-column:2;grid-row:2;align-self:center;font-size:14px}.panel-detail{grid-column:2;grid-row:3;align-self:start;font-size:11px;margin:0}.hero-copy{font-size:15px}.practice-layout{grid-template-columns:1fr}.question-map{grid-template-columns:repeat(7,1fr)}.set-card{padding:23px}.question-card{padding:26px}.how-grid{grid-template-columns:1fr}.utility-strip{align-items:flex-start;flex-direction:column;gap:8px}.results-hero{padding:28px;align-items:flex-start}.result-score{min-width:100px;padding-left:22px}.result-score strong{font-size:52px}main{padding:25px 22px}.site-footer{padding:12px 22px 25px}.symbols-table th,.symbols-table td{padding:12px}.symbols-table td:last-child{min-width:210px}.footer-inner{flex-direction:column;gap:7px}.footer-inner span:last-child{text-align:left}}
+@media(max-width:430px){.topics-grid{grid-template-columns:1fr}.topic-card{min-height:235px}.topic-card .card-top{margin-bottom:15px}.hero{padding:25px}.hero h1{font-size:47px}.hero .eyebrow{font-size:10px;letter-spacing:.1em}.hero-copy{margin-top:17px}.hero .actions{align-items:stretch;flex-direction:column}.section-heading{align-items:flex-start;flex-direction:column;gap:8px}.header-inner{padding:16px 17px}.brand small{font-size:11px}.nav-button{font-size:12px;padding:9px 11px}main{padding:22px 17px}.site-footer{padding:10px 17px 24px}.question-card{padding:22px 18px}.choice{padding:12px;gap:9px;font-size:14px}.choice.is-correct,.choice.is-wrong{padding:11px}.choice-state{font-size:10px;max-width:65px}.question-top p{font-size:11px}.question-top .text-button{font-size:12px}.question-actions .button{padding:12px;min-width:0;font-size:12px}.results-hero{flex-direction:column}.result-score{border-left:0;border-top:1px solid #52677d;width:100%;padding:20px 0 0;text-align:left}.result-score strong{font-size:48px}.result-score span{display:inline-block;margin-left:12px}.stats-grid{gap:8px}.stat{padding:14px}.stat strong{font-size:28px}.stat span{font-size:11px}.progress-panel{gap:0 12px;padding:16px}.progress-panel .mini-label{font-size:9px;letter-spacing:.08em}.question-map{grid-template-columns:repeat(6,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media print{body{background:white;font-size:11pt}.site-header,.site-footer,.no-print,.results-actions,.question-actions,.set-card,.reference-tabs{display:none!important}main{max-width:none;padding:0;min-height:0}.results-hero,.hero{background:white;color:#172f4b;border:1px solid #aaa;padding:22px}.results-hero p,.hero-copy,.result-score span{color:#333}.results-hero .eyebrow,.result-score strong{color:#172f4b}.result-score{border-color:#aaa}.results-hero h1{font-size:30pt}.review-item{break-inside:avoid;padding:15px}.review-item h3{font-size:15pt}.review-item p{font-size:11pt}.stats-grid{margin:15px 0}.stat{padding:12px}.notice{background:white;font-size:10pt}details{break-inside:avoid}h2,h3{break-after:avoid}.practice-layout{display:block}a{color:inherit}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="header-inner">
+<button class="brand" data-action="home" aria-label="MATH221 Connections Lab home">
+<span class="brand-mark" aria-hidden="true">221</span><span><strong>MATH221</strong><small>Statistics for Decision Making</small></span>
+</button>
+<nav class="header-nav" aria-label="Main navigation">
+<button class="nav-button" data-action="home" data-nav="practice">Practice</button>
+<button class="nav-button" data-action="reference" data-nav="reference">Study reference</button>
+<button class="nav-button" data-action="help" data-nav="help">Help &amp; privacy</button>
+</nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<noscript><section class="notice"><h1>JavaScript is required</h1><p>This is an interactive practice lab. Download this HTML file and open it in a browser with JavaScript enabled, or ask your instructor for the externally hosted link if Canvas blocks the activity.</p></section></noscript>
+</main>
+<footer class="site-footer"><div class="footer-inner"><span><strong>MATH221 · Connections Lab</strong><br>Self-paced practice · Check your current Canvas quiz for assessment instructions.</span><span id="storage-status"></span></div></footer>
+<dialog id="reset-dialog" aria-labelledby="reset-heading" aria-describedby="reset-description">
+<h2 id="reset-heading">Start fresh?</h2><p id="reset-description">This removes all saved answers for this lab in this browser. It does not change anything in Canvas. This action cannot be undone.</p>
+<div class="actions"><button class="button button-secondary" data-action="cancel-reset" autofocus>Keep my progress</button><button class="button button-teal" data-action="confirm-reset">Reset all progress</button></div>
+</dialog>
+<script>
+"use strict";
+const DATA = {"topics":["Read the graph","Choose the method","Decode the symbols","Spot the bias"],"desc":["Read frequencies, spot repeated values, and follow a distribution’s tail.","Decide whether to test a claim, estimate a mean, or predict an outcome.","Connect statistical notation to its meaning in a study.","Check who was sampled and how far a conclusion can reach."],"questions":[{"t":0,"q":"How many visits had a wait of at least 5 but less than 10 minutes?","choices":["2 visits","3 visits","5 visits"],"a":0,"why":"Find the interval along the horizontal axis. Its bar has a height of 2 visits.","fig":"<figure><svg viewBox=\"0 0 360 122\" width=\"390\" role=\"img\" aria-label=\"Histogram of waits in minutes. Zero to under five: 3 visits. Five to under ten: 2 visits. Ten to under fifteen: 4 visits.\"><g fill=\"#287580\"><rect x=\"44\" y=\"42\" width=\"87\" height=\"48\"/><rect x=\"132\" y=\"58\" width=\"87\" height=\"32\"/><rect x=\"220\" y=\"26\" width=\"87\" height=\"64\"/><\/g><path d=\"M40 90H315\" stroke=\"#142d50\"/><g font-size=\"15\" fill=\"#142d50\" text-anchor=\"middle\"><text x=\"87\" y=\"37\">3<\/text><text x=\"175\" y=\"52\">2<\/text><text x=\"264\" y=\"21\">4<\/text><text x=\"44\" y=\"110\">0<\/text><text x=\"132\" y=\"110\">5<\/text><text x=\"220\" y=\"110\">10<\/text><text x=\"307\" y=\"110\">15<\/text><\/g><\/svg><figcaption>Clinic wait time in minutes · bar height counts visits<\/figcaption><\/figure>"},{"t":0,"q":"Where should the first point of the frequency polygon go?","choices":["At (0, 3)","At (2.5, 3)","At (5, 2)"],"a":1,"why":"The midpoint of the first interval is (0 + 5) ÷ 2 = 2.5 minutes. Keep its frequency of 3 visits.","fig":"<figure><svg viewBox=\"0 0 360 122\" width=\"390\" role=\"img\" aria-label=\"Histogram of waits in minutes. Zero to under five: 3 visits. Five to under ten: 2 visits. Ten to under fifteen: 4 visits.\"><g fill=\"#287580\"><rect x=\"44\" y=\"42\" width=\"87\" height=\"48\"/><rect x=\"132\" y=\"58\" width=\"87\" height=\"32\"/><rect x=\"220\" y=\"26\" width=\"87\" height=\"64\"/><\/g><path d=\"M40 90H315\" stroke=\"#142d50\"/><g font-size=\"15\" fill=\"#142d50\" text-anchor=\"middle\"><text x=\"87\" y=\"37\">3<\/text><text x=\"175\" y=\"52\">2<\/text><text x=\"264\" y=\"21\">4<\/text><text x=\"44\" y=\"110\">0<\/text><text x=\"132\" y=\"110\">5<\/text><text x=\"220\" y=\"110\">10<\/text><text x=\"307\" y=\"110\">15<\/text><\/g><\/svg><figcaption>Clinic wait time in minutes · bar height counts visits<\/figcaption><\/figure>"},{"t":0,"q":"Which trip time appears twice?","choices":["7 minutes","33 minutes","37 minutes"],"a":2,"why":"Two leaves marked 7 sit on stem 3. Each records one 37-minute trip.","fig":"<figure><table><caption>Trip times in minutes<\/caption><tr><th>Stem<\/th><th>Leaves<\/th><\/tr><tr><td>0<\/td><td>5 6 7<\/td><\/tr><tr><td>1<\/td><td>2 3<\/td><\/tr><tr><td>2<\/td><td>—<\/td><\/tr><tr><td>3<\/td><td>5 7 7 9<\/td><\/tr><\/table>Key: 1 | 2 means 12 minutes.<\/figure>"},{"t":0,"q":"Three dots stack above 12 on a dot plot. What does that tell you?","choices":["Three observations equal 12.","The sample mean is 12.","The largest value is 3."],"a":0,"why":"Each dot represents one observation. Stacking preserves repeated values.","fig":""},{"t":0,"q":"Most service calls take a few minutes. A handful take much longer. Which shape fits?","choices":["Right-skewed","Left-skewed","Bell-shaped and symmetric"],"a":0,"why":"The long calls stretch the tail toward larger values, to the right.","fig":""},{"t":0,"q":"Most students scored near 90. A few low scores stretch the tail toward 40. Which shape fits?","choices":["Right-skewed","Left-skewed","Bell-shaped and symmetric"],"a":1,"why":"Name the skew for the direction of the tail. Here it points toward lower scores.","fig":""},{"t":0,"q":"A normal distribution has a single central peak. Which shape describes it?","choices":["Right-skewed","Left-skewed","Bell-shaped and symmetric"],"a":2,"why":"A normal curve is symmetric about its center, where its mean, median, and mode coincide.","fig":""},{"t":1,"q":"A technician measures fuel deliveries to check the claim that a pump dispenses one gallon on average. Which method fits?","choices":["Hypothesis test","Confidence interval","Regression analysis","Binomial probability"],"a":0,"why":"The technician is testing a specific claim about a population mean.","fig":""},{"t":1,"q":"A restaurant samples 40 weekdays. It wants a plausible range for its long-run mean weekday customer count. Which method fits?","choices":["Hypothesis test","Confidence interval","Regression analysis","Binomial probability"],"a":1,"why":"A confidence interval uses the sample to estimate the population mean and express the uncertainty.","fig":""},{"t":1,"q":"A dental office wants to predict daily glove usage from the number of patient visits. Which method fits?","choices":["Hypothesis test","Confidence interval","Regression analysis","Binomial probability"],"a":2,"why":"Visits are the predictor and glove usage is the response. Regression models their relationship.","fig":""},{"t":1,"q":"A runner records sleep, nutrition, and race time. Which method could predict race time from the first two measurements?","choices":["Hypothesis test","Confidence interval","Regression analysis","Binomial probability"],"a":2,"why":"Multiple regression can use both predictors to estimate a response. An observed relationship alone does not establish cause.","fig":""},{"t":1,"q":"Each of 10 independent orders has a 0.1 chance of arriving late. Which method gives the chance that exactly two arrive late?","choices":["Hypothesis test","Confidence interval","Regression analysis","Binomial probability"],"a":3,"why":"Count late orders across a fixed number of independent trials with the same probability of being late.","fig":""},{"t":2,"q":"Which symbol represents the sample size?","choices":["n","N","x̄"],"a":0,"why":"n represents the sample size. If 40 people answer a survey, n = 40.","fig":""},{"t":2,"q":"Which symbol represents the population size?","choices":["x","N","ŷ"],"a":1,"why":"N represents the population size. Count everyone in the population of interest.","fig":""},{"t":2,"q":"Which symbol represents the predictor variable?","choices":["y","s","x"],"a":2,"why":"x represents the predictor variable. In the dental example, x is the number of visits.","fig":""},{"t":2,"q":"Which symbol represents the observed response?","choices":["y","x̄","r"],"a":0,"why":"y represents the observed response. Here y records actual glove usage.","fig":""},{"t":2,"q":"Which symbol represents the sample mean?","choices":["ŷ","x̄","μ"],"a":1,"why":"x̄ represents the sample mean. Add the sample values and divide by n.","fig":""},{"t":2,"q":"Which symbol represents the predicted response?","choices":["s","r²","ŷ"],"a":2,"why":"ŷ represents the predicted response. The hat marks a prediction from the model.","fig":""},{"t":2,"q":"Which symbol represents the sample standard deviation?","choices":["s","r","α"],"a":0,"why":"s represents the sample standard deviation. This measures spread in the sample, in the original units.","fig":""},{"t":2,"q":"Which symbol represents the sample correlation coefficient?","choices":["μ","r","σ"],"a":1,"why":"r represents the sample correlation coefficient. Its sign gives direction and its magnitude describes the strength of a linear relationship.","fig":""},{"t":2,"q":"Which symbol represents the population mean?","choices":["r²","P(A | B)","μ"],"a":2,"why":"μ represents the population mean. This is the average across the entire population.","fig":""},{"t":2,"q":"Which symbol represents the coefficient of determination in simple linear regression?","choices":["r²","α","n"],"a":0,"why":"r² represents the coefficient of determination in simple linear regression. It gives the fraction of variation in the response explained by the fitted model with an intercept.","fig":""},{"t":2,"q":"Which symbol represents the significance level?","choices":["σ","α","N"],"a":1,"why":"α represents the significance level. Choose this threshold before comparing it with the p-value.","fig":""},{"t":2,"q":"Which symbol represents the population standard deviation?","choices":["P(A | B)","x","σ"],"a":2,"why":"σ represents the population standard deviation. This describes spread across the entire population.","fig":""},{"t":2,"q":"Which symbol represents the probability of A given B?","choices":["P(A | B)","n","y"],"a":0,"why":"P(A | B) represents the probability of A given B. The vertical bar means “given.” Restrict attention to cases where B occurred.","fig":""},{"t":3,"q":"A college surveys only daytime students about tutoring hours and makes a recommendation for all students. What is the strongest concern?","choices":["The survey used hours.","Evening students had no chance to respond.","The average must be too low."],"a":1,"why":"Students who attend in the evening may need different hours. Sampling across schedules gives them a voice.","fig":""},{"t":3,"q":"A team randomly samples eight customers. What does the small sample alone tell us?","choices":["The results must be biased.","The population has eight people.","The estimate may be imprecise."],"a":2,"why":"Small samples tend to have greater sampling variability. Selection bias depends on how people enter the sample.","fig":""},{"t":3,"q":"A survey asks, “How much did you enjoy our excellent workshop?” What change would reduce bias?","choices":["Ask “How would you rate the workshop?”","Survey only repeat attendees.","Remove the lowest ratings."],"a":0,"why":"Neutral wording allows respondents to report either a positive or a negative experience.","fig":""}],"symbols":[["n","sample size"],["N","population size"],["x","predictor variable"],["y","observed response"],["x̄","sample mean"],["ŷ","predicted response"],["s","sample standard deviation"],["r","sample correlation coefficient"],["μ","population mean"],["r²","coefficient of determination in simple linear regression"],["α","significance level"],["σ","population standard deviation"],["P(A | B)","probability of A given B"]]};
+const STORAGE_KEY = "math221-connections-v2";
+const LEGACY_KEY = "math221-connections-v1";
+const allIds = DATA.questions.map((_, i) => i);
+const app = document.getElementById("main");
+let answers = {};
+let persistent = true;
+let ids = [...allIds];
+let pos = 0;
+let scopeName = "Full review";
+let activePage = "home";
+const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const glyphs = {
+arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
+back:'<path d="M19 12H5m6-6-6 6 6 6"/>',
+save:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 17h6M9 7h6m-6 4h6"/>',
+graph:'<path d="M4 4v16h17M8 15v-4m5 4V7m5 8V4"/>',
+method:'<rect x="8" y="3" width="8" height="5" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><rect x="15" y="16" width="7" height="5" rx="1"/><path d="M12 8v4H5.5v4M12 12h6.5v4"/>',
+symbols:'<path d="M5 4h14M5 20h14M17 4l-9 8 9 8"/>',
+bias:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M8 10h4m-2-2v4"/>',
+check:'<path d="m5 12 4 4L19 6"/>',
+download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+print:'<path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/>',
+book:'<path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/>'
+};
+const icon = name => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(glyphs[name] || glyphs.arrow)+'</svg>';
+function cleanAnswers(raw) {
+  const valid = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return valid;
+  allIds.forEach(i => { if (Number.isInteger(raw[i]) && raw[i]>=0 && raw[i]<DATA.questions[i].choices.length) valid[i]=raw[i]; });
+  return valid;
+}
+function loadAnswers() {
+  try {
+    const probe=STORAGE_KEY+"-check";
+    localStorage.setItem(probe,"ok"); localStorage.removeItem(probe);
+  } catch (_) { persistent=false; }
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try { const parsed=JSON.parse(raw); answers=cleanAnswers(parsed && parsed.answers); } catch (_) { answers={}; }
+    } else {
+      try { answers=cleanAnswers(JSON.parse(localStorage.getItem(LEGACY_KEY) || "{}")); } catch (_) { answers={}; }
+    }
+  } catch (_) { persistent=false; }
+}
+function updateStorageStatus() {
+  document.getElementById("storage-status").innerHTML = persistent
+    ? "Progress saved in this browser only.<br>No automatic Canvas grade submission."
+    : "Browser storage is unavailable; progress lasts for this visit.<br>No automatic Canvas grade submission.";
+}
+function saveAnswers() {
+  try { localStorage.setItem(STORAGE_KEY,JSON.stringify({version:2,answers,updatedAt:new Date().toISOString()})); persistent=true; }
+  catch (_) { persistent=false; }
+  updateStorageStatus();
+}
+function stats(list=allIds) {
+  const answered=list.filter(i=>Object.prototype.hasOwnProperty.call(answers,i));
+  const correct=answered.filter(i=>answers[i]===DATA.questions[i].a);
+  const missed=answered.filter(i=>answers[i]!==DATA.questions[i].a);
+  return {answered,correct,missed,pending:list.filter(i=>!Object.prototype.hasOwnProperty.call(answers,i))};
+}
+function navigate(page, html, focus=true) {
+  activePage=page; app.innerHTML=html;
+  document.querySelectorAll("[data-nav]").forEach(el => {
+    const selected=el.dataset.nav === (page==="reference"?"reference":page==="help"?"help":"practice");
+    if (selected) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current");
+  });
+  updateStorageStatus();
+  if (focus) {
+    const heading=app.querySelector("[data-page-title]");
+    if (heading) heading.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:"instant"});
+  }
+}
+function home(focus=true) {
+  const st=stats();
+  const completed=st.answered.length;
+  const icons=["graph","method","symbols","bias"];
+  const circumference=2*Math.PI*72;
+  const caption=completed===0?"A fresh start. A clearer picture.":completed===28?"Your full review is complete.":"Pick up where you left off.";
+  navigate("home",`
+    <section class="hero" aria-labelledby="home-heading">
+      <div>
+        <div class="eyebrow">Week 8 · Connections Quiz review</div>
+        <h1 id="home-heading" data-page-title tabindex="-1">Connections<br>Lab<span style="color:var(--gold)">.</span></h1>
+        <p class="hero-copy">What does the graph tell you? Which method fits the question? Practice the decisions you’ll make on the quiz, one case at a time.</p>
+        <div class="actions">
+          <button class="button button-primary" data-action="start" data-topic="-1">${completed===28?"See full review results":completed?"Continue full review":"Start full review"} ${icon("arrow")}</button>
+          <button class="button button-ghost" data-action="help">How it works</button>
+        </div>
+        <p class="hero-note">${icon("save")}<span>${persistent?"Your progress stays in this browser. No sign-in needed.":"Browser storage is unavailable. Keep this tab open to retain progress."}</span></p>
+      </div>
+      <aside class="progress-panel" aria-label="Overall practice progress">
+        <p class="mini-label">Your practice, at a glance</p>
+        <div class="ring">
+          <svg viewBox="0 0 176 176" aria-hidden="true"><circle class="ring-track" cx="88" cy="88" r="72"/><circle class="ring-value ${completed?"":"empty"}" cx="88" cy="88" r="72" stroke-dasharray="${circumference}" stroke-dashoffset="${circumference*(1-completed/28)}"/></svg>
+          <div class="ring-copy"><div class="ring-count">${completed}<span> / 28</span></div><small>questions answered</small></div>
+        </div>
+        <p class="panel-caption">${caption}</p>
+        <p class="panel-detail">${st.correct.length} correct · ${st.missed.length} to revisit · ${st.pending.length} remaining</p>
+      </aside>
+    </section>
+    <section aria-labelledby="topic-heading">
+      <div class="section-heading"><div><h2 id="topic-heading">Find your starting point.</h2><p>Work through the full review or focus on one connection.</p></div><span>4 topics · 28 practice questions</span></div>
+      <div class="topics-grid">${DATA.topics.map((topic,t)=>{
+        const pool=allIds.filter(i=>DATA.questions[i].t===t), s=stats(pool);
+        return `<button class="topic-card" data-action="start" data-topic="${t}" aria-label="${escapeHTML(topic)}: ${s.answered.length} of ${pool.length} answered">
+          <span class="card-top"><span class="topic-icon">${icon(icons[t])}</span><span class="card-num">0${t+1} /</span></span>
+          <h3>${escapeHTML(topic)}</h3><span class="topic-desc">${escapeHTML(DATA.desc[t])}</span>
+          <span class="card-bottom"><span>${s.answered.length} / ${pool.length} answered</span>${icon("arrow")}</span>
+          <progress aria-label="${escapeHTML(topic)} progress" value="${s.answered.length}" max="${pool.length}"></progress>
+        </button>`;
+      }).join("")}</div>
+    </section>
+    <section class="utility-strip" aria-label="Progress and reference tools">
+      <p><strong>Understand the why, not just the answer.</strong>Every question includes an explanation. Revisit the ones that need another look.</p>
+      <div class="utility-actions"><button class="text-button" data-action="reference">Study reference</button>${completed?'<button class="text-button" data-action="export">Download progress</button><button class="text-button" data-action="reset">Reset progress</button>':""}</div>
+    </section>`, focus);
+}
+function start(topic) {
+  const t=Number(topic);
+  if (!Number.isInteger(t) || t < -1 || t > 3) return;
+  ids=allIds.filter(i=>t===-1 || DATA.questions[i].t===t);
+  scopeName=t===-1?"Full review":DATA.topics[t];
+  pos=ids.findIndex(i=>!Object.prototype.hasOwnProperty.call(answers,i));
+  if (pos<0) { pos=0; results(); } else question();
+}
+function question(focus=true, feedbackFocus=false) {
+  if (!ids.length || pos<0 || pos>=ids.length) { home(); return; }
+  const id=ids[pos], q=DATA.questions[id], value=answers[id], done=Number.isInteger(value), st=stats(ids);
+  const choiceHTML=q.choices.map((choice,j)=>{
+    const correct=done && j===q.a, wrong=done && j===value && value!==q.a;
+    const state=correct?(j===value?"Your answer · correct":"Correct answer"):wrong?"Your answer":"";
+    return `<button class="choice ${correct?"is-correct":wrong?"is-wrong":""}" ${done?"disabled":""} data-action="pick" data-choice="${j}">
+    <span class="choice-letter" aria-hidden="true">${String.fromCharCode(65+j)}</span><span class="choice-text">${escapeHTML(choice)}</span>${state?`<span class="choice-state">${state}</span>`:""}</button>`;
+  }).join("");
+  navigate("question",`
+    <div class="question-top"><button class="text-button" data-action="home">${icon("back")} All topics</button><p>${escapeHTML(scopeName)} · Question ${pos+1} of ${ids.length}</p></div>
+    <div class="practice-layout">
+      <section class="question-card" aria-labelledby="question-heading">
+        <progress value="${st.answered.length}" max="${ids.length}" aria-label="${st.answered.length} of ${ids.length} questions answered in this set"></progress>
+        <div class="eyebrow">${escapeHTML(DATA.topics[q.t])}</div>
+        <h1 id="question-heading" data-page-title tabindex="-1">${escapeHTML(q.q)}</h1>
+        ${q.fig}
+        <p class="question-instruction">${done?"Your saved answer and the reasoning are below.":"Choose one answer. You’ll see the reasoning right away."}</p>
+        <div class="choices" role="group" aria-labelledby="question-heading">${choiceHTML}</div>
+        ${done?`<section class="feedback ${value===q.a?"":"needs-review"}" id="answer-feedback" tabindex="-1" role="status" aria-label="Answer feedback"><h2>${value===q.a?"That’s the connection.":"A connection to revisit."}</h2>${value!==q.a?`<p class="answer-callout">Correct answer: ${escapeHTML(q.choices[q.a])}</p>`:""}<p>${escapeHTML(q.why)}</p></section>`:""}
+        <div class="question-actions no-print"><button class="button button-secondary" data-action="previous" ${pos===0?"disabled":""}>${icon("back")} Previous</button><button class="button button-teal" data-action="next" ${!done?"disabled":""}>${pos===ids.length-1?"See results":"Next question"} ${icon("arrow")}</button></div>
+      </section>
+      <aside class="set-card" aria-labelledby="set-heading">
+        <h2 id="set-heading">Your practice set</h2><p>${st.answered.length} of ${ids.length} answered</p>
+        <nav class="question-map" aria-label="Questions in this practice set">${ids.map((i,k)=>{
+          const has=Number.isInteger(answers[i]), correct=answers[i]===DATA.questions[i].a;
+          return `<button class="map-button ${has?(correct?"correct":"incorrect"):""}" data-action="jump" data-position="${k}" ${k===pos?'aria-current="step"':""} aria-label="Question ${k+1}: ${has?(correct?"correct":"needs review"):"not answered"}">${k+1}</button>`;
+        }).join("")}</nav>
+        <div class="legend"><span><i aria-hidden="true"></i>Correct</span><span><i class="review-dot" aria-hidden="true"></i>Revisit</span></div>
+        <div class="set-note"><strong>Make a choice. Make a connection.</strong><br>Use the numbered buttons to revisit any question. Retry missed questions from your results.</div>
+        <button class="text-button" data-action="results">View this set’s results</button>
+      </aside>
+    </div>`,focus && !feedbackFocus);
+  if (feedbackFocus) document.getElementById("answer-feedback").focus({preventScroll:false});
+}
+function pick(value) {
+  const id=ids[pos], q=DATA.questions[id], choice=Number(value);
+  if (Number.isInteger(answers[id]) || !Number.isInteger(choice) || choice<0 || choice>=q.choices.length) return;
+  answers[id]=choice; saveAnswers(); question(false,true);
+}
+function results() {
+  const st=stats(ids);
+  const headline=st.pending.length?"Your practice so far.":st.missed.length?"Good practice. Clear next steps.":"Connections made.";
+  navigate("results",`
+    <section class="results-hero" aria-labelledby="results-heading">
+      <div><div class="eyebrow">Practice results · ${escapeHTML(scopeName)}</div><h1 id="results-heading" data-page-title tabindex="-1">${headline}</h1><p>${st.pending.length?`You have ${st.pending.length} unanswered question${st.pending.length===1?"":"s"} in this set. Continue when you’re ready.`:st.missed.length?"Review the reasoning below, then try those questions again.":"You answered every question in this set correctly."}</p></div>
+      <div class="result-score"><strong>${st.correct.length}<span class="sr-only"> correct</span></strong><span>of ${ids.length} in this set</span></div>
+    </section>
+    <div class="actions results-actions">
+      ${st.pending.length?'<button class="button button-teal" data-action="continue-set">Continue unanswered '+icon("arrow")+'</button>':""}
+      ${st.missed.length?'<button class="button button-primary" data-action="retry">Retry missed questions</button>':!st.pending.length?'<button class="button button-primary" data-action="retry">Practice this set again</button>':""}
+      <button class="button button-secondary" data-action="home">All topics</button>
+      <button class="button button-secondary" data-action="export">${icon("download")} Download progress</button>
+      <button class="button button-secondary" data-action="print">${icon("print")} Print results</button>
+    </div>
+    <div class="stats-grid"><div class="stat"><strong>${st.correct.length}</strong><span>Correct answers</span></div><div class="stat"><strong>${st.missed.length}</strong><span>To revisit</span></div><div class="stat"><strong>${st.pending.length}</strong><span>Not yet answered</span></div></div>
+    <div class="notice"><strong>A practice snapshot, not a Canvas grade.</strong> Results show the latest saved answer for each question in this set. Retrying replaces those answers. There is no automatic grade or completion submission to Canvas.</div>
+    ${st.missed.length?`<section aria-labelledby="review-heading"><h2 id="review-heading">Connect the dots.</h2><div class="review-list">${st.missed.map(i=>{
+      const q=DATA.questions[i];
+      return `<article class="review-item"><div class="eyebrow">${escapeHTML(DATA.topics[q.t])}</div><h3>${escapeHTML(q.q)}</h3>${q.fig}<p class="given-answer">Your answer: ${escapeHTML(q.choices[answers[i]])}</p><p class="review-answer">Correct answer: ${escapeHTML(q.choices[q.a])}</p><p>${escapeHTML(q.why)}</p></article>`;
+    }).join("")}</div></section>`:`<section class="empty-state"><h2>${st.pending.length?"Keep making connections.":"Keep the reasoning with you."}</h2><p>${st.pending.length?"Answer the remaining questions to see your complete practice results.":"The study reference gathers the same definitions and explanations from this lab in one place."}</p><button class="text-button no-print" data-action="${st.pending.length?"continue-set":"reference"}">${st.pending.length?"Continue this set":"Open the study reference"}</button></section>`}
+  `);
+}
+function retry() {
+  const st=stats(ids), missed=[...st.missed];
+  if (missed.length) { ids=missed; scopeName="Missed-question practice"; }
+  ids.forEach(i=>delete answers[i]); saveAnswers(); pos=0; question();
+}
+function reference() {
+  const section=(topic,id) => `<section class="reference-section" id="${id}" aria-labelledby="${id}-heading"><h2 id="${id}-heading">${escapeHTML(DATA.topics[topic])}</h2><p>${escapeHTML(DATA.desc[topic])}</p><div class="reference-details">${DATA.questions.filter(q=>q.t===topic).map(q=>`<details><summary>${escapeHTML(q.q)}</summary>${q.fig}<p><strong>${escapeHTML(q.choices[q.a])}</strong><br>${escapeHTML(q.why)}</p></details>`).join("")}</div></section>`;
+  navigate("reference",`
+    <div class="page-intro"><div class="eyebrow">Keep the reasoning close</div><h1 data-page-title tabindex="-1">The study reference.</h1><p>The same symbols, examples, and explanations from your Connections Lab. This is an open study aid, not an additional assessment.</p></div>
+    <nav class="reference-tabs" aria-label="Reference sections"><a href="#reference-graphs">Read the graph</a><a href="#reference-methods">Choose the method</a><a href="#reference-symbols">Decode the symbols</a><a href="#reference-bias">Spot the bias</a></nav>
+    ${section(0,"reference-graphs")}
+    ${section(1,"reference-methods")}
+    <section class="reference-section" id="reference-symbols" aria-labelledby="reference-symbols-heading">
+      <h2 id="reference-symbols-heading">Decode the symbols</h2><p>${escapeHTML(DATA.desc[2])} On narrow screens, scroll the table horizontally to read the study notes.</p>
+      <div class="symbols-wrap" role="region" aria-label="Statistical symbols and meanings, horizontally scrollable" tabindex="0"><table class="symbols-table"><caption class="sr-only">Statistical symbols, meanings, and explanations from the source lab</caption><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning in this lab</th><th scope="col">Study note</th></tr></thead><tbody>${DATA.symbols.map(([symbol,meaning],k)=>{
+        const q=DATA.questions.filter(q=>q.t===2)[k], prefix=symbol+" represents the "+meaning+". ";
+        return `<tr><td class="symbol">${escapeHTML(symbol)}</td><td>${escapeHTML(meaning)}</td><td>${escapeHTML(q.why.startsWith(prefix)?q.why.slice(prefix.length):q.why)}</td></tr>`;
+      }).join("")}</tbody></table></div>
+    </section>
+    ${section(3,"reference-bias")}
+    <div class="actions no-print"><button class="button button-teal" data-action="home">Back to practice ${icon("arrow")}</button></div>
+  `);
+}
+function help() {
+  navigate("help",`
+    <div class="page-intro"><div class="eyebrow">A little practice goes a long way</div><h1 data-page-title tabindex="-1">Make this lab your own.</h1><p>Practice the decisions you’ll make on the quiz, one case at a time. Use it at your pace, and come back to the reasoning whenever you need it.</p></div>
+    <div class="how-grid"><section class="how-card"><span class="step">01 / CHOOSE</span><h2>Start anywhere.</h2><p>Choose the full 28-question review or one of four topics. A set opens at its first unanswered question.</p></section><section class="how-card"><span class="step">02 / CONNECT</span><h2>Read the why.</h2><p>Select an answer to see the correct choice and an explanation. Use Previous or the numbered buttons to revisit a question.</p></section><section class="how-card"><span class="step">03 / REVISIT</span><h2>Try it again.</h2><p>Open your results to retry missed questions. Your latest saved answer replaces the earlier answer when you practice again.</p></section></div>
+    <h2>Your questions, answered.</h2>
+    <div class="faq">
+      <details open><summary>Does this submit a grade to Canvas?</summary><p>No. This is self-paced review. Scores, answers, and completion are not sent to your instructor or the Canvas gradebook. Check your current Canvas quiz for assessment instructions. A downloaded or printed progress snapshot is a self-report, not a verified assessment record.</p></details>
+      <details><summary>Where is my progress saved?</summary><p>When browser storage is available, your answers stay in this browser on this device for this site address. There is no account, cross-device sync, or server copy. Private browsing, clearing site data, a new hosting address, or moving between an embedded and standalone view may reset or separate your progress. If storage is blocked, your answers last only while this page stays open.</p></details>
+      <details><summary>What information does the lab collect?</summary><p>The lab asks for no name, email, or student ID. Its code does not send answers to a server or load analytics, ads, or external fonts. Your school or hosting provider may separately keep ordinary access logs. On a shared device, reset your progress before leaving so the next person does not see your answers.</p></details>
+      <details><summary>What should I do if it does not work inside Canvas?</summary><p>Open the lab’s direct link in a new browser tab. If Canvas displays only a preview, blocks buttons, or downloads the file, ask your instructor for the externally hosted link. A downloaded copy can also be opened in a browser with JavaScript enabled; browser settings may affect saving progress.</p></details>
+      <details><summary>Can I use a keyboard or screen reader?</summary><p>Use Tab and Shift+Tab to move between controls, and Enter or Space to activate a button. A skip link goes to the main content. Correct answers and answers needing review have text labels as well as colors. The histogram has a text description, and the stem-and-leaf display is a table. Browser zoom and reduced-motion preferences are supported.</p></details>
+      <details><summary>Can I keep a copy of my results?</summary><p>Use Download progress from the home page after answering a question, or from the results page, to save a text summary. Print results opens your browser’s print dialog; select a printer or Save as PDF when available. Use the full review results to print the complete set. Keep any copy you submit free of unnecessary personal information.</p></details>
+      <details><summary>How do I start over?</summary><p>On the home page, choose Reset progress and confirm. That clears this lab’s saved answers in this browser only. It does not affect Canvas. You can also retry just the missed questions from a set’s results.</p></details>
+    </div>
+    <div class="notice"><strong>Content source:</strong> the supplied MATH221 Connections Lab. The 28 questions, answer choices, correct-answer mapping, and explanations are preserved from that file.</div>
+    <button class="button button-teal no-print" data-action="home" style="margin-top:8px">Back to practice ${icon("arrow")}</button>
+  `);
+}
+function downloadProgress() {
+  const st=stats(), list=activePage==="results"?ids:allIds, scoped=stats(list);
+  const lines=[
+    "MATH221 · Connections Lab",
+    "SELF-REPORTED PRACTICE SNAPSHOT — NOT A VERIFIED GRADE OR COMPLETION RECORD",
+    "Generated on this device: "+new Date().toLocaleString(),
+    "Scope: "+(activePage==="results"?scopeName:"Full review"),
+    "In this set: "+scoped.correct.length+" correct / "+list.length+" questions; "+scoped.answered.length+" answered.",
+    "Overall latest saved answers: "+st.correct.length+" correct / 28 questions; "+st.answered.length+" answered.",
+    "Answers may be retried or reset. This lab does not submit data to Canvas.",
+    ""
+  ];
+  list.forEach(i=>{
+    const q=DATA.questions[i], has=Number.isInteger(answers[i]);
+    lines.push((i+1)+". ["+DATA.topics[q.t]+"] "+q.q,
+      "Your answer: "+(has?q.choices[answers[i]]:"Not yet answered"),
+      "Status: "+(has?(answers[i]===q.a?"Correct":"Needs review"):"Not answered"));
+    if(has) lines.push("Correct answer: "+q.choices[q.a],"Explanation: "+q.why);
+    lines.push("");
+  });
+  const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob), link=document.createElement("a");
+  link.href=url;link.download="MATH221-practice-progress.txt";document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.addEventListener("click",event=>{
+  const target=event.target.closest("[data-action]");
+  if (!target || target.disabled) return;
+  const action=target.dataset.action;
+  switch(action) {
+    case "home":home();break;
+    case "start":start(target.dataset.topic);break;
+    case "pick":pick(target.dataset.choice);break;
+    case "previous":if(pos>0){pos--;question();}break;
+    case "next":if(!Number.isInteger(answers[ids[pos]]))break;if(pos<ids.length-1){pos++;question();}else results();break;
+    case "jump":{const index=Number(target.dataset.position);if(Number.isInteger(index)&&index>=0&&index<ids.length){pos=index;question();}break;}
+    case "results":results();break;
+    case "continue-set":{const index=ids.findIndex(i=>!Number.isInteger(answers[i]));if(index>=0){pos=index;question();}else results();break;}
+    case "retry":retry();break;
+    case "reference":reference();break;
+    case "help":help();break;
+    case "export":downloadProgress();break;
+    case "print":window.print();break;
+    case "reset":document.getElementById("reset-dialog").showModal();break;
+    case "cancel-reset":document.getElementById("reset-dialog").close();break;
+    case "confirm-reset":
+      answers={};
+      try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEGACY_KEY); } catch (_) {}
+      saveAnswers();
+      document.getElementById("reset-dialog").close();home();break;
+  }
+});
+loadAnswers();home(false);
+</script>
+</body>
+</html>
